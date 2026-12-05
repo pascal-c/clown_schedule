@@ -8,6 +8,8 @@
     {{ component('schedule_navigation', { active: 'play_dates_by_year' }) }}
     {{ include('play_date/_year_navigation.html.twig', {activeYear: activeYear, years: years}) }}
     
+    {{ form(downloadForm) }}
+
     <table class="table">
         <thead>
             <tr><th>{{ 'Wann'|trans }}</th><th>{{ 'Wo'|trans }}</th><th>{{ 'Kommentar'|trans }}</th><th>{{ 'Clowns'|trans }}</th><th>{{ 'bearbeiten'|trans }}</th></tr>

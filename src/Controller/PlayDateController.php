@@ -20,6 +20,7 @@ use App\Repository\ConfigRepository;
 use App\Repository\PlayDateRepository;
 use App\Repository\VenueRepository;
 use App\Service\ConfigService;
+use App\Service\PlayDateExporter;
 use App\Service\PlayDateService;
 use App\Service\RecurringDateService;
 use App\Service\Scheduler\TrainingAssigner;
@@ -28,11 +29,14 @@ use App\Value\PlayDateType;
 use App\ViewController\PlayDateViewController;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Writer\Ods;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 class PlayDateController extends AbstractProtectedController
 {
@@ -42,7 +46,6 @@ class PlayDateController extends AbstractProtectedController
         ManagerRegistry $doctrine,
         private PlayDateRepository $playDateRepository,
         private TimeService $timeService,
-        private TranslatorInterface $translator,
         private TrainingAssigner $trainingAssigner,
         private PlayDateViewController $playDateViewController,
         private ConfigRepository $configRepository,
@@ -50,6 +53,7 @@ class PlayDateController extends AbstractProtectedController
         private RecurringDateService $recurringDateService,
         private PlayDateGuard $playDateGuard,
         private PlayDateService $playDateService,
+        private PlayDateExporter $playDateExporter,
     ) {
         $this->entityManager = $doctrine->getManager();
     }
@@ -59,12 +63,45 @@ class PlayDateController extends AbstractProtectedController
     {
         $year ??= $this->timeService->currentYear();
         $years = range($this->playDateRepository->minYear(), $this->playDateRepository->maxYear());
-
+        $downloadForm = $this->createFormBuilder()
+            ->add('download', SubmitType::class, ['label' => 'Download'])
+            ->getForm();
         return $this->render('play_date/index.html.twig', [
-            'play_dates' => $this->playDateRepository->byYear($year),
-            'activeYear' => $year,
-            'years'      => $years,
+            'play_dates'    => $this->playDateRepository->byYear($year),
+            'activeYear'    => $year,
+            'years'         => $years,
+            'downloadForm'  => $downloadForm,
         ]);
+    }
+
+    #[Route('/play_dates/by_year/{year}', name: 'play_date_download', methods: ['POST'])]
+    public function downloadOds(Request $request, ?string $year = null): Response
+    {
+        $year ??= $this->timeService->currentYear();
+        $downloadForm = $this->createFormBuilder()
+            ->add('download', SubmitType::class, ['label' => 'Download'])
+            ->getForm();
+        $downloadForm->handleRequest($request);
+        if (!$downloadForm->isValid()) {  
+            $this->addFlash('warning', $this->translateMessage('Das hat irgendwie nicht geklappt.'));
+
+            return $this->redirectToRoute('play_date_index'); 
+        }
+        
+        $playDates = $this->playDateRepository->byYear($year);
+        $writer = IOFactory::createWriter(
+            $this->playDateExporter->export($playDates),
+            Ods::class,
+        );
+        $response = new StreamedResponse(fn () => $writer->save('php://output'));
+        $response->headers->set('Content-Type', 'application/vnd.oasis.opendocument.spreadsheet');
+        $disposition = HeaderUtils::makeDisposition(
+            HeaderUtils::DISPOSITION_ATTACHMENT,
+            $this->translateMessage('Spieltermine'). $year . '.ods'
+        );
+        $response->headers->set('Content-Disposition', $disposition);
+
+        return $response;
     }
 
     #[Route('/play_dates/new', name: 'play_date_new', methods: ['GET', 'POST'])]
