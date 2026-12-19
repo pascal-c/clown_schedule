@@ -13,6 +13,14 @@ class ConfigService
         get => $this->configRepository->find();
     }
 
+    public string $feeLabel {
+        get => $this->config->feeLabel;
+    }
+
+    public ?string $alternativeFeeLabel {
+        get => $this->config->alternativeFeeLabel;
+    }
+
     public function __construct(private ConfigRepository $configRepository)
     {
     }
@@ -30,5 +38,10 @@ class ConfigService
     public function hasFeatureInvoicePaymentClowns(): bool
     {
         return $this->config->featureInvoiceManagementClowns && $this->config->featureInvoicePaymentClowns;
+    }
+
+    public function hasFeatureAlternativeFee(): bool
+    {
+        return $this->hasFeatureInvoiceManagementClowns() && null !== $this->alternativeFeeLabel;
     }
 }

@@ -17,7 +17,7 @@
                 <th>{{ 'Datum'|trans }}</th>
                 <th>{{ config.feeLabel}}</th>
 
-                {% if config.featureAlternativeFee %}
+                {% if config.alternativeFeeLabel %}
                     <th>{{ config.alternativeFeeLabel}}</th>
                 {% endif %}
                 <th>{{ 'Kilometergeld'|trans }}</th>
@@ -42,11 +42,11 @@
                 </td>
                 {% if playDate.fee %}
                     <td>{{ playDate.fee.feeStandard|format_currency('EUR') }}</td>
-                    {% if config.featureAlternativeFee %}<td>{{ playDate.fee.feeAlternative|format_currency('EUR') }}</td>{% endif %}
+                    {% if config.alternativeFeeLabel %}<td>{{ playDate.fee.feeAlternative|format_currency('EUR') }}</td>{% endif %}
                     <td>{{ include('_shared/_kilometer_fee.html.twig', {fee: playDate.fee}) }}</td>
                 {% else %}
                     <td>?</td>
-                    {% if config.featureAlternativeFee %}<td>?</td>{% endif %}
+                    {% if config.alternativeFeeLabel %}<td>?</td>{% endif %}
                     <td>?</td>
                 {% endif %}
             </tr>
@@ -57,7 +57,7 @@
                 <th>{{ 'Achtung, dient nur der Orientierung!'|trans }}</th>
                 <th>{{ month.label }}</th>
                 <th>{{ feeStandardSum|format_currency('EUR') }}</th>
-                {% if config.featureAlternativeFee %}<th>{{ feeAlternativeSum|format_currency('EUR') }}</th>{% endif %}
+                {% if config.alternativeFeeLabel %}<th>{{ feeAlternativeSum|format_currency('EUR') }}</th>{% endif %}
                 <th>{{ kilometersFeeSum|format_currency('EUR') }}</th>
             </tr>
         </tbody>

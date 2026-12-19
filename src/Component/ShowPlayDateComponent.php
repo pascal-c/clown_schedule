@@ -34,7 +34,7 @@ final class ShowPlayDateComponent
     {
         $this->currentClown = $this->authService->getCurrentClown();
         $this->playDate = $playDate;
-        $this->specialPlayDateUrl = $playDate->isSpecial() ? $this->configRepository->find()->getSpecialPlayDateUrl() : '';
+        $this->specialPlayDateUrl = $playDate->isSpecial() ? $this->configRepository->find()->specialPlayDateUrl : '';
 
         $schedule = $this->scheduleRepository->find($month);
         $this->colorClass = $this->getColorClass($playDate);

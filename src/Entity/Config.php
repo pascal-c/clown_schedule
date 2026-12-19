@@ -14,7 +14,9 @@ class Config
     public ?int $id = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    public ?string $specialPlayDateUrl = null;
+    public ?string $specialPlayDateUrl {
+        get => $this->specialPlayDateUrl ?? '';
+    }
 
     #[ORM\Column]
     public bool $featureMaxPerWeekActive = false;
@@ -100,18 +102,6 @@ class Config
         return $this->id;
     }
 
-    public function getSpecialPlayDateUrl(): string
-    {
-        return $this->specialPlayDateUrl ?? '';
-    }
-
-    public function setSpecialPlayDateUrl(?string $specialPlayDateUrl): static
-    {
-        $this->specialPlayDateUrl = $specialPlayDateUrl;
-
-        return $this;
-    }
-
     public function isFeatureMaxPerWeekActive(): bool
     {
         return $this->featureMaxPerWeekActive;
@@ -129,38 +119,9 @@ class Config
         return $this->federalState;
     }
 
-    public function setFederalState(?string $federalState): static
-    {
-        $this->federalState = $federalState;
-
-        return $this;
-    }
-
     public function useCalculation(): bool
     {
         return $this->useCalculation;
-    }
-
-    public function setUseCalculation(bool $useCalculation): static
-    {
-        $this->useCalculation = $useCalculation;
-
-        return $this;
-    }
-
-    public function isFeatureFeeActive(): bool
-    {
-        return null !== $this->feeLabel;
-    }
-
-    public function hasFeatureAlternativeFee(): bool
-    {
-        return null !== $this->alternativeFeeLabel;
-    }
-
-    public function getFeeLabel(): ?string
-    {
-        return $this->feeLabel;
     }
 
     public function setFeeLabel(?string $feeLabel): static
@@ -168,11 +129,6 @@ class Config
         $this->feeLabel = $feeLabel;
 
         return $this;
-    }
-
-    public function getAlternativeFeeLabel(): ?string
-    {
-        return $this->alternativeFeeLabel;
     }
 
     public function setAlternativeFeeLabel(?string $alternativeFeeLabel): static

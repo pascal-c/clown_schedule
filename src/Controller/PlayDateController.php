@@ -20,7 +20,7 @@ use App\Repository\ConfigRepository;
 use App\Repository\PlayDateRepository;
 use App\Repository\VenueRepository;
 use App\Service\ConfigService;
-use App\Service\PlayDateExporter;
+use App\Service\SpreadsheetExporter;
 use App\Service\PlayDateService;
 use App\Service\RecurringDateService;
 use App\Service\Scheduler\TrainingAssigner;
@@ -53,7 +53,7 @@ class PlayDateController extends AbstractProtectedController
         private RecurringDateService $recurringDateService,
         private PlayDateGuard $playDateGuard,
         private PlayDateService $playDateService,
-        private PlayDateExporter $playDateExporter,
+        private SpreadsheetExporter $playDateExporter,
     ) {
         $this->entityManager = $doctrine->getManager();
     }
@@ -64,8 +64,9 @@ class PlayDateController extends AbstractProtectedController
         $year ??= $this->timeService->currentYear();
         $years = range($this->playDateRepository->minYear(), $this->playDateRepository->maxYear());
         $downloadForm = $this->createFormBuilder()
-            ->add('download', SubmitType::class, ['label' => 'Download'])
+            ->add('download', SubmitType::class, ['label' => '.ods-Download'])
             ->getForm();
+
         return $this->render('play_date/index.html.twig', [
             'play_dates'    => $this->playDateRepository->byYear($year),
             'activeYear'    => $year,
@@ -82,12 +83,12 @@ class PlayDateController extends AbstractProtectedController
             ->add('download', SubmitType::class, ['label' => 'Download'])
             ->getForm();
         $downloadForm->handleRequest($request);
-        if (!$downloadForm->isValid()) {  
+        if (!$downloadForm->isValid()) {
             $this->addFlash('warning', $this->translateMessage('Das hat irgendwie nicht geklappt.'));
 
-            return $this->redirectToRoute('play_date_index'); 
+            return $this->redirectToRoute('play_date_index');
         }
-        
+
         $playDates = $this->playDateRepository->byYear($year);
         $writer = IOFactory::createWriter(
             $this->playDateExporter->export($playDates),
@@ -97,7 +98,7 @@ class PlayDateController extends AbstractProtectedController
         $response->headers->set('Content-Type', 'application/vnd.oasis.opendocument.spreadsheet');
         $disposition = HeaderUtils::makeDisposition(
             HeaderUtils::DISPOSITION_ATTACHMENT,
-            $this->translateMessage('Spieltermine'). $year . '.ods'
+            $this->translateMessage('Spieltermine').$year.'.ods'
         );
         $response->headers->set('Content-Disposition', $disposition);
 
@@ -189,7 +190,7 @@ class PlayDateController extends AbstractProtectedController
         return $this->render('play_date/show.html.twig', [
             'playDate' => $this->playDateViewController->getPlayDateViewModel($playDate, $this->getCurrentClown()),
             'trainingForm' => $trainingForm,
-            'config' => $this->configRepository->find(),
+            'config' => $this->configService,
             'can_assign' => $this->playDateGuard->canAssign($playDate),
             'can_edit' => $this->playDateGuard->canEdit($playDate),
             'can_delete' => $this->playDateGuard->canDelete($playDate),

@@ -28,7 +28,7 @@ class PlayDateViewController
             fn (Substitution $substitution) => $substitution->getSubstitutionClown(),
             $this->substitutionRepository->findByTimeSlotPeriod($playDate),
         );
-        $specialPlayDateUrl = $playDate->isSpecial() ? $this->configRepository->find()->getSpecialPlayDateUrl() : '';
+        $specialPlayDateUrl = $playDate->isSpecial() ? $this->configRepository->find()->specialPlayDateUrl : '';
 
         return new PlayDateViewModel(
             playDate: $playDate,
