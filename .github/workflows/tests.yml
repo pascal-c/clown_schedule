@@ -18,6 +18,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
+          extensions: gd
 
       # handle env file
       - name: Copy test .env file
@@ -38,9 +39,7 @@ jobs:
             ${{ runner.os }}-composer-
 
       - name: composer install
-        uses: php-actions/composer@v6
-        with:
-          php_version: '8.4'
+        run: composer install --no-interaction --no-progress --prefer-dist
         env:
           APP_ENV: test
 
