@@ -39,7 +39,10 @@ jobs:
             ${{ runner.os }}-composer-
 
       - name: composer install
-        run: composer install --no-interaction --no-progress --prefer-dist
+        uses: php-actions/composer@v6
+        with:
+          php_version: '8.4'
+          args: --ignore-platform-reqs
         env:
           APP_ENV: test
 
