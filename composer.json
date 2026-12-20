@@ -6,6 +6,7 @@
     "require": {
         "php": ">=8.4",
         "ext-ctype": "*",
+        "ext-gd": "*",
         "ext-iconv": "*",
         "doctrine/dbal": "^4.2",
         "doctrine/doctrine-bundle": "^3.2",
