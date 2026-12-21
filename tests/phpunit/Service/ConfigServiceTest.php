@@ -92,4 +92,40 @@ final class ConfigServiceTest extends TestCase
             'expected' => false,
         ];
     }
+
+
+    #[DataProvider('featureAlternativeFeeProvider')]
+    public function testFeatureAlternativeFee(bool $featureInvoiceManagementClowns, ?string $alternativeFeeLabel, bool $expected): void
+    {
+        $config = new Config();
+        $config->featureInvoiceManagementClowns = $featureInvoiceManagementClowns;
+        $config->alternativeFeeLabel = $alternativeFeeLabel;
+        $this->configRepository->expects($this->atLeastOnce())->method('find')->willReturn($config);
+        $this->assertSame($expected, $this->configService->hasFeatureAlternativeFee());
+    }
+
+    public static function featureAlternativeFeeProvider(): Generator
+    {
+        yield 'when featureInvoiceManagementClowns ist true and alternativeFeeLabel is set' => [
+            'featureInvoiceManagementClowns' => true,
+            'alternativeFeeLabel' => 'Alternative Label',
+            'expected' => true,
+        ];
+
+        yield 'when featureInvoiceManagementClowns ist false and alternativeFeeLabel is set' => [
+            'featureInvoiceManagementClowns' => false,
+            'alternativeFeeLabel' => 'Alternative Label',
+            'expected' => false,
+        ];
+        yield 'when featureInvoiceManagementClowns ist true and alternativeFeeLabel is null' => [
+            'featureInvoiceManagementClowns' => true,
+            'alternativeFeeLabel' => null,
+            'expected' => false,
+        ];
+        yield 'when featureInvoiceManagementClowns ist false and alternativeFeeLabel is null' => [
+            'featureInvoiceManagementClowns' => false,
+            'alternativeFeeLabel' => null,
+            'expected' => false,
+        ];
+    }
 }
