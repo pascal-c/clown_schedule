@@ -26,9 +26,9 @@ class SpreadsheetExporter
 
         $this->addHeaderRow($worksheet);
         foreach ($playDates as $i => $playDate) {
-            $this->addPlayDate($worksheet, $playDate, $i + 2);
+            $this->addPlayDate($worksheet, $playDate, index: $i + 2);
         }
-        $this->formatCells($worksheet, count($playDates) + 1);
+        $this->formatCells($worksheet, lines: count($playDates) + 1);
 
         return $spreadsheet;
     }
