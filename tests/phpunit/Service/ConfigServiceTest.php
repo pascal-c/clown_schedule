@@ -93,7 +93,6 @@ final class ConfigServiceTest extends TestCase
         ];
     }
 
-
     #[DataProvider('featureAlternativeFeeProvider')]
     public function testFeatureAlternativeFee(bool $featureInvoiceManagementClowns, ?string $alternativeFeeLabel, bool $expected): void
     {
