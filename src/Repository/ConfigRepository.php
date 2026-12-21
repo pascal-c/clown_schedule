@@ -41,7 +41,7 @@ class ConfigRepository extends AbstractRepository
 
     public function getFederalState(): ?string
     {
-        return $this->find()->getFederalState();
+        return $this->find()->federalState;
     }
 
     public function isFeatureAssignResponsibleClownAsFirstClownActive(): bool

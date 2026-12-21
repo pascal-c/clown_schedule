@@ -7,8 +7,8 @@ namespace App\Controller;
 use App\Entity\Venue;
 use App\Entity\Fee;
 use App\Form\VenueFeeFormType;
-use App\Repository\ConfigRepository;
 use App\Repository\VenueRepository;
+use App\Service\ConfigService;
 use App\Service\TimeService;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
@@ -24,7 +24,7 @@ class VenueFeeController extends AbstractProtectedController
         ManagerRegistry $doctrine,
         private VenueRepository $venueRepository,
         private TimeService $timeService,
-        private ConfigRepository $configRepository,
+        private ConfigService $configService,
     ) {
         $this->entityManager = $doctrine->getManager();
     }
@@ -41,7 +41,7 @@ class VenueFeeController extends AbstractProtectedController
             'venue' => $venue,
             'active' => 'venue',
             'showEditLink' => true, // $showEditLink,
-            'config' => $this->configRepository->find(),
+            'config' => $this->configService,
         ]);
     }
 

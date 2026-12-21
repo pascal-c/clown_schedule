@@ -16,7 +16,7 @@ class VacationRepository
 
     public function byYear(string $year): array
     {
-        $federalState = $this->configRepository->find()->getFederalState();
+        $federalState = $this->configRepository->find()->federalState;
         $thisYear = $this->vacationGateway->findByYear($federalState, $year);
         $lastYear = $this->vacationGateway->findByYear($federalState, strval($year - 1));
 
