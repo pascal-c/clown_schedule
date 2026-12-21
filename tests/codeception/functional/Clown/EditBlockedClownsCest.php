@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Tests\Functional\Login;
+namespace App\Tests\Functional\Clown;
 
 use App\Tests\Functional\AbstractCest;
 use App\Tests\FunctionalTester;

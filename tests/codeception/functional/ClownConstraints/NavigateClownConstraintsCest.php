@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Tests\FunctionalClownConstraints;
+namespace App\Tests\Functional\ClownConstraints;
 
 use App\Tests\Functional\AbstractCest;
 use App\Tests\FunctionalTester;

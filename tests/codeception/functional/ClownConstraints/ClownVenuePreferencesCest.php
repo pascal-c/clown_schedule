@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Tests\FunctionalClownConstraints;
+namespace App\Tests\Functional\ClownConstraints;
 
 use App\Entity\ClownVenuePreference;
 use App\Tests\Functional\AbstractCest;
@@ -8,7 +8,7 @@ use App\Tests\FunctionalTester;
 use App\Value\Preference;
 use Codeception\Util\Locator;
 
-class clownVenuePreferencesCest extends AbstractCest
+class ClownVenuePreferencesCest extends AbstractCest
 {
     public function _before(FunctionalTester $I): void
     {

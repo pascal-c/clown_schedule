@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Tests\Functional\ClownInvoice;
+
 use App\Entity\Invoice;
 use App\Entity\Month;
 use App\Tests\Functional\AbstractCest;

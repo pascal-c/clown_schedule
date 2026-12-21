@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Service\Service\Notification;
+namespace App\Tests\Service\Notification;
 
 use App\Entity\Clown;
 use App\Entity\Month;
