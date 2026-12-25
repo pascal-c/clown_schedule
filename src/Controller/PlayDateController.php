@@ -10,13 +10,13 @@ use App\Entity\Venue;
 use App\Form\PlayDate\AssignClownsFormType;
 use App\Form\PlayDate\BundleFormType;
 use App\Form\PlayDate\CancelFormType;
+use App\Form\PlayDate\FilterFormType;
 use App\Form\PlayDate\MoveFormType;
 use App\Form\PlayDate\OtherDateFormType;
 use App\Form\PlayDate\RegularPlayDateFormType;
 use App\Form\PlayDate\SpecialPlayDateFormType;
 use App\Form\PlayDate\TrainingFormType;
 use App\Guard\PlayDateGuard;
-use App\Repository\ConfigRepository;
 use App\Repository\PlayDateRepository;
 use App\Repository\VenueRepository;
 use App\Service\ConfigService;
@@ -25,6 +25,7 @@ use App\Service\PlayDateService;
 use App\Service\RecurringDateService;
 use App\Service\Scheduler\TrainingAssigner;
 use App\Service\TimeService;
+use App\Value\PlayDateFilter;
 use App\Value\PlayDateType;
 use App\ViewController\PlayDateViewController;
 use Doctrine\ORM\EntityManagerInterface;
@@ -48,7 +49,6 @@ class PlayDateController extends AbstractProtectedController
         private TimeService $timeService,
         private TrainingAssigner $trainingAssigner,
         private PlayDateViewController $playDateViewController,
-        private ConfigRepository $configRepository,
         private ConfigService $configService,
         private RecurringDateService $recurringDateService,
         private PlayDateGuard $playDateGuard,
@@ -59,19 +59,28 @@ class PlayDateController extends AbstractProtectedController
     }
 
     #[Route('/play_dates/by_year/{year}', name: 'play_date_index', methods: ['GET'])]
-    public function index(?string $year = null): Response
+    public function index(Request $request, ?string $year = null): Response
     {
         $year ??= $this->timeService->currentYear();
         $years = range($this->playDateRepository->minYear(), $this->playDateRepository->maxYear());
+
+        $filter = new PlayDateFilter($year);
+        $filterForm = $this->createForm(FilterFormType::class, $filter);
+        $filterForm->handleRequest($request);
         $downloadForm = $this->createFormBuilder()
-            ->add('download', SubmitType::class, ['label' => '.ods-Download'])
+            ->add('download', SubmitType::class, [
+                'label' => 'download_spreadsheet',
+                'attr' => ['class' => 'btn-link btn'],
+            ])
             ->getForm();
 
         return $this->render('play_date/index.html.twig', [
-            'play_dates'    => $this->playDateRepository->byYear($year),
+            'play_dates'    => $this->playDateRepository->byFilter($filter),
             'activeYear'    => $year,
             'years'         => $years,
             'downloadForm'  => $downloadForm,
+            'filterForm'    => $filterForm,
+            'filter'        => $filter->toArray(),
         ]);
     }
 
@@ -79,17 +88,23 @@ class PlayDateController extends AbstractProtectedController
     public function downloadOds(Request $request, ?string $year = null): Response
     {
         $year ??= $this->timeService->currentYear();
+        $filter = new PlayDateFilter($year);
+        $filterForm = $this->createForm(FilterFormType::class, $filter);
+        $request->setMethod('GET');
+        $filterForm->handleRequest($request);
+        $request->setMethod('POST');
         $downloadForm = $this->createFormBuilder()
-            ->add('download', SubmitType::class, ['label' => 'Download'])
+            ->add('download', SubmitType::class)
             ->getForm();
         $downloadForm->handleRequest($request);
+
         if (!$downloadForm->isValid()) {
             $this->addFlash('warning', $this->translateMessage('Das hat irgendwie nicht geklappt.'));
 
             return $this->redirectToRoute('play_date_index');
         }
 
-        $playDates = $this->playDateRepository->byYear($year);
+        $playDates = $this->playDateRepository->byFilter($filter);
         $writer = IOFactory::createWriter(
             $this->playDateExporter->export($playDates),
             Ods::class,

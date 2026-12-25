@@ -9,6 +9,7 @@ use App\Entity\PlayDate;
 use App\Entity\Week;
 use App\Service\ArrayCache;
 use App\Service\TimeService;
+use App\Value\PlayDateFilter;
 use App\Value\PlayDateType;
 use App\Value\TimeSlotPeriodInterface;
 use DateTimeImmutable;
@@ -101,13 +102,36 @@ class PlayDateRepository extends AbstractRepository
             ->getResult();
     }
 
-    public function byYear(string $year): array
+    public function byFilter(PlayDateFilter $filter): array
     {
-        return $this->doctrineRepository->createQueryBuilder('pd')
+        $queryBuilder = $this->doctrineRepository->createQueryBuilder('pd')
             ->where('pd.date >= :start')
             ->andWhere('pd.date <= :end')
-            ->setParameter('start', "{$year}-01-01")
-            ->setParameter('end', "{$year}-12-31")
+            ->setParameter('start', "{$filter->year}-01-01")
+            ->setParameter('end', "{$filter->year}-12-31");
+
+        if ($filter->playDateType) {
+            $queryBuilder
+                ->andWhere('pd.type = :type')
+                ->setParameter('type', $filter->playDateType->value);
+        }
+        if ($filter->playDateStatus) {
+            $queryBuilder
+                ->andWhere('pd.status = :status')
+                ->setParameter('status', $filter->playDateStatus);
+        }
+        if ($filter->venue) {
+            $queryBuilder
+                ->andWhere('pd.venue = :venue')
+                ->setParameter('venue', $filter->venue);
+        }
+        if ($filter->clown) {
+            $queryBuilder->leftJoin('pd.playingClowns', 'clown')
+                ->andWhere('clown = :clown')
+                ->setParameter('clown', $filter->clown);
+        }
+
+        return $queryBuilder
             ->orderBy('pd.date', 'ASC')
             ->addOrderBy('pd.daytime', 'ASC')
             ->getQuery()

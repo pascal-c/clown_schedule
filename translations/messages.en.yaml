@@ -15,6 +15,11 @@ cancel: 'appointment cancelled'
 create: 'appointment created'
 move: 'appointment moved'
 
+REGULAR: 'regular performance'
+SPECIAL: 'additional performance'
+TRAINING: 'training / team meeting'
+OTHER: 'other appointment'
+
 regular: 'regular performance'
 special: 'additional performance'
 training: 'training / team meeting'
@@ -848,3 +853,10 @@ cookie_note: 'You can prevent or restrict cookies through your internet browser 
 'Du bekommst nach 14 Tagen eine Email, wenn Du eine neue Rechnung noch nicht gestellt hast.': "You will receive an email after 14 days if you haven't issued a new invoice yet."
 'wöchentlich': weekly
 ganztags: 'all day'
+'--- Termintyp ---': '--- Type ---'
+'--- Status ---': '--- Status ---'
+'--- Spielort ---': '--- Venue ---'
+'--- Clown ---': '--- Clown ---'
+anwenden: apply
+download_spreadsheet: 'Download Spreadsheet'
+Filter: Filter

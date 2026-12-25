@@ -3,7 +3,9 @@
         <a name="year-navigation" />
         {% for year in years %}
             <li class="nav-item">
-                <a class="nav-link {{ activeYear == year ? 'active' }}" {{ activeYear == year ? 'aria-current="page"' }} href="{{ path('play_date_index', {year: year}) }}">
+                <a class="nav-link {{ activeYear == year ? 'active' }}" {{ activeYear == year ? 'aria-current="page"' }} 
+                   href="{{ path('play_date_index', {year: year, filter_form: filter}) }}"
+                >
                     {{ year }}
                 </a>
             </li>

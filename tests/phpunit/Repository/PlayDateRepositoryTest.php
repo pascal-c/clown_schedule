@@ -10,13 +10,17 @@ use App\Entity\PlayDate;
 use App\Entity\Week;
 use App\Factory\ClownFactory;
 use App\Factory\PlayDateFactory;
+use App\Factory\VenueFactory;
 use App\Repository\PlayDateRepository;
 use App\Service\TimeService;
+use App\Value\PlayDateFilter;
 use App\Value\PlayDateType;
 use App\Value\TimeSlotPeriod;
 use App\Value\TimeSlotPeriodInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use DateTimeImmutable;
+use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
@@ -25,6 +29,7 @@ final class PlayDateRepositoryTest extends KernelTestCase
     private PlayDateRepository $repository;
     private PlayDateFactory $playDateFactory;
     private ClownFactory $clownFactory;
+    private VenueFactory $venueFactory;
     private TimeService|MockObject $timeService;
 
     protected function setUp(): void
@@ -38,6 +43,7 @@ final class PlayDateRepositoryTest extends KernelTestCase
 
         $this->playDateFactory = $container->get(PlayDateFactory::class);
         $this->clownFactory = $container->get(ClownFactory::class);
+        $this->venueFactory = $container->get(VenueFactory::class);
     }
 
     public function testCountByClownAvailabilityAndWeek(): void
@@ -78,17 +84,81 @@ final class PlayDateRepositoryTest extends KernelTestCase
         $this->assertSame('2026', $this->repository->maxYear());
     }
 
-    public function testByYear(): void
+    #[DataProvider('dataProviderFilter')]
+    public function testByFilter(?PlayDateType $playDateType, ?string $playDateStatus, bool $hasVenue, bool $hasClown, array $expectedPlayDateKeys): void
     {
+        $venue = $this->venueFactory->create();
+        $clown = $this->clownFactory->create();
+        $clown2 = $this->clownFactory->create();
+
         $year = '1984';
+        $filter = new PlayDateFilter($year);
+        $filter->playDateType = $playDateType;
+        $filter->playDateStatus = $playDateStatus;
+        $filter->venue = $hasVenue ? $venue : null;
+        $filter->clown = $hasClown ? $clown : null;
 
         $this->playDateFactory->create(date: new DateTimeImmutable('1983-12-31')); // wrong year
-        $one = $this->playDateFactory->create(date: new DateTimeImmutable('1984-01-01')); // correct!
-        $two = $this->playDateFactory->create(date: new DateTimeImmutable('1984-12-31')); // correct!
         $this->playDateFactory->create(date: new DateTimeImmutable('1985-01-01')); // wrong year
+        $playDates = [ // correct years
+            $this->playDateFactory->create( // correct year
+                date: new DateTimeImmutable('1984-01-01'),
+                type: PlayDateType::SPECIAL,
+                status: PlayDate::STATUS_CANCELLED,
+                venue: null,
+                playingClowns: [$clown],
+            ),
+            $this->playDateFactory->create( // correct year
+                date: new DateTimeImmutable('1984-06-30'),
+                type: PlayDateType::REGULAR,
+                status: PlayDate::STATUS_CONFIRMED,
+                venue: $venue,
+                playingClowns: [$clown2],
+            ),
+            $this->playDateFactory->create( // correct year
+                date: new DateTimeImmutable('1984-12-31'),
+                type: PlayDateType::REGULAR,
+                status: PlayDate::STATUS_CONFIRMED,
+                venue: $venue,
+                playingClowns: [$clown],
+            ),
+        ];
 
-        $result = $this->repository->byYear($year);
-        $this->assertEquals([$one, $two], $result);
+        $result = $this->repository->byFilter($filter);
+        $expectedPlayDates = array_values(array_filter(
+            $playDates,
+            fn (int $key) => in_array($key, $expectedPlayDateKeys),
+            ARRAY_FILTER_USE_KEY
+        ));
+
+        $this->assertEquals($expectedPlayDates, $result);
+    }
+
+    public static function dataProviderFilter(): Generator
+    {
+        yield 'when filter is empty' => [
+            'playDateType' => null,
+            'playDateStatus' => null,
+            'hasVenue' => false,
+            'hasClown' => false,
+            'expectedPlayDateKeys' => [0, 1, 2],
+        ];
+
+        yield 'when some filters are set' => [
+            'playDateType' => PlayDateType::REGULAR,
+            'playDateStatus' => PlayDate::STATUS_CONFIRMED,
+            'hasVenue' => false,
+            'hasClown' => false,
+            'expectedPlayDateKeys' => [1, 2],
+        ];
+
+        yield 'when all filters are set' => [
+            'playDateType' => PlayDateType::REGULAR,
+            'playDateStatus' => PlayDate::STATUS_CONFIRMED,
+            'hasVenue' => true,
+            'hasClown' => true,
+            'expectedPlayDateKeys' => [2],
+        ];
     }
 
     public function testByMonth(): void
