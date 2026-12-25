@@ -39,3 +39,4 @@ yarn-error.log
 /bin/deploy.sh
 /bin/update.sh
 /config/reference.php
+config/schema.json
