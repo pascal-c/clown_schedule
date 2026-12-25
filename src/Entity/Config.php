@@ -97,6 +97,9 @@ class Config
     #[ORM\Column(options: ['default' => false])]
     public bool $featureInvoicePaymentClowns = false;
 
+    #[ORM\Column(options: ['default' => false])]
+    public bool $showWarningForMissingSubstitutions = false;
+
     public function getId(): ?int
     {
         return $this->id;

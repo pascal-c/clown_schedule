@@ -8,6 +8,7 @@ use App\Entity\Substitution;
 use App\Repository\ScheduleRepository;
 use App\Repository\SubstitutionRepository;
 use App\Service\AuthService;
+use App\Service\ConfigService;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use DateTimeImmutable;
 
@@ -23,6 +24,7 @@ final class ShowSubstitutionClownComponent
         private SubstitutionRepository $substitutionRepository,
         private ScheduleRepository $scheduleRepository,
         private AuthService $authService,
+        private ConfigService $configService,
     ) {
     }
 
@@ -37,7 +39,9 @@ final class ShowSubstitutionClownComponent
         $this->currentClown = $this->authService->getCurrentClown();
 
         $schedule = $this->scheduleRepository->find($month);
-        $this->showSubstitutionClownWarning = $schedule->isStarted() && !$this->substitution->getSubstitutionClown();
+        $this->showSubstitutionClownWarning = $this->configService->showWarningForMissingSubstitutions
+            && $schedule->isStarted()
+            && !$this->substitution->getSubstitutionClown();
         $this->showIt = $this->currentClown->isAdmin() || $schedule->isCompleted();
     }
 }

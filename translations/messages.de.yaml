@@ -885,3 +885,5 @@ cancelled: abgesagt
 anwenden: anwenden
 download_spreadsheet: 'Tabellendokument herunterladen'
 Filter: Filter
+'Warnung vor fehlenden Springern': 'Warnung vor fehlenden Springern'
+'Fehlende Springer werden im Spielplan mit einem roten Warndreieck markiert.': 'Fehlende Springer werden im Spielplan mit einem roten Warndreieck markiert.'
