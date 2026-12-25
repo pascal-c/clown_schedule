@@ -857,3 +857,6 @@ ganztags: 'all day'
 '--- Status ---': '--- Status ---'
 '--- Spielort ---': '--- Venue ---'
 '--- Clown ---': '--- Clown ---'
+anwenden: apply
+download_spreadsheet: 'Download Spreadsheet'
+Filter: Filter

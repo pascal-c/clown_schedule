@@ -69,7 +69,7 @@ class PlayDateController extends AbstractProtectedController
         $filterForm->handleRequest($request);
         $downloadForm = $this->createFormBuilder()
             ->add('download', SubmitType::class, [
-                'label' => 'Tabelle herunterladen',
+                'label' => 'download_spreadsheet',
                 'attr' => ['class' => 'btn-link btn'],
             ])
             ->getForm();
@@ -94,7 +94,7 @@ class PlayDateController extends AbstractProtectedController
         $filterForm->handleRequest($request);
         $request->setMethod('POST');
         $downloadForm = $this->createFormBuilder()
-            ->add('download', SubmitType::class, ['label' => 'Download'])
+            ->add('download', SubmitType::class)
             ->getForm();
         $downloadForm->handleRequest($request);
 

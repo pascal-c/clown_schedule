@@ -882,3 +882,6 @@ cancelled: abgesagt
 '--- Status ---': '--- Status ---'
 '--- Spielort ---': '--- Spielort ---'
 '--- Clown ---': '--- Clown ---'
+anwenden: anwenden
+download_spreadsheet: 'Tabellendokument herunterladen'
+Filter: Filter

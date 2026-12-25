@@ -11,7 +11,7 @@
     {{ form_start(filterForm) }}
     <fieldset class="mb-3 mt-3">
         <div class="row ">
-            <div class="col-md-1 col-sm-12"><label class="form-label text-sm required">Filter</label></div>
+            <div class="col-md-1 col-sm-12"><label class="form-label text-sm required">{{ 'Filter'|trans }}</label></div>
             <div class="col-md-2 col-sm-6">{{ form_widget(filterForm.playDateType) }}</div>
             <div class="col-md-2 col-sm-6">{{ form_widget(filterForm.playDateStatus) }}</div>
             <div class="col-md-2 col-sm-6">{{ form_widget(filterForm.venue) }}</div>
@@ -22,8 +22,13 @@
     {{ form_end(filterForm)}}
     
     <div class="row align-items-right">
-        <div class="col-12 col-sm-10">{{ play_dates|length }} Termine gefunden</div>
-        <div class="col-12 col-sm-2">{{ form(downloadForm) }}</div>
+        <div class="col-12 col-sm-9">{{ 'found_x_dates'|trans({count: play_dates|length}) }}</div>
+        <div class="col-12 col-sm-3">
+            {{ form_start(downloadForm) }}
+            <i class="bi bi-download"></i>
+            {{ form_widget(downloadForm.download) }}
+            {{ form_end(downloadForm)}}
+        </div>
     </div>
     <table class="table">
         <thead>
