@@ -860,3 +860,5 @@ ganztags: 'all day'
 anwenden: apply
 download_spreadsheet: 'Download Spreadsheet'
 Filter: Filter
+'Warnung vor fehlenden Springern': 'Warning for missing substitutions'
+'Fehlende Springer werden im Spielplan mit einem roten Warndreieck markiert.': 'Missing substitutions are marked with a red warning triangle'

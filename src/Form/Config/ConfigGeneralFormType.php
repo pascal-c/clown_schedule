@@ -69,6 +69,11 @@ class ConfigGeneralFormType extends AbstractType
                     'data-target' => 'toggle-by-checkbox.hideme',
                 ],
             ])
+            ->add('showWarningForMissingSubstitutions', CheckboxType::class, [
+                'required' => false,
+                'label' => 'Warnung vor fehlenden Springern',
+                'help' => 'Fehlende Springer werden im Spielplan mit einem roten Warndreieck markiert.',
+            ])
             ->add('save', SubmitType::class, ['label' => 'speichern'])
             ->setMethod('PUT');
     }

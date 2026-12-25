@@ -21,6 +21,10 @@ class ConfigService
         get => $this->config->alternativeFeeLabel;
     }
 
+    public bool $showWarningForMissingSubstitutions {
+        get => $this->config->showWarningForMissingSubstitutions;
+    }
+
     public function __construct(private ConfigRepository $configRepository)
     {
     }
