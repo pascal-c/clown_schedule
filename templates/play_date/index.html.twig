@@ -6,10 +6,25 @@
     <h4 class="pt-3">{{ 'Spieltermine'|trans }} {{ activeYear }}</h4>
 
     {{ component('schedule_navigation', { active: 'play_dates_by_year' }) }}
-    {{ include('play_date/_year_navigation.html.twig', {activeYear: activeYear, years: years}) }}
+    {{ include('play_date/_year_navigation.html.twig', {activeYear: activeYear, years: years, filter: filter}) }}
+   
+    {{ form_start(filterForm) }}
+    <fieldset class="mb-3 mt-3">
+        <div class="row ">
+            <div class="col-md-1 col-sm-12"><label class="form-label text-sm required">Filter</label></div>
+            <div class="col-md-2 col-sm-6">{{ form_widget(filterForm.playDateType) }}</div>
+            <div class="col-md-2 col-sm-6">{{ form_widget(filterForm.playDateStatus) }}</div>
+            <div class="col-md-2 col-sm-6">{{ form_widget(filterForm.venue) }}</div>
+            <div class="col-md-2 col-sm-6">{{ form_widget(filterForm.clown) }}</div>
+            <div class="col-md-3 col-sm-6">{{ form_widget(filterForm.apply) }}</div>
+        </div>
+    </fieldset>
+    {{ form_end(filterForm)}}
     
-    {{ form(downloadForm) }}
-
+    <div class="row align-items-right">
+        <div class="col-12 col-sm-10">{{ play_dates|length }} Termine gefunden</div>
+        <div class="col-12 col-sm-2">{{ form(downloadForm) }}</div>
+    </div>
     <table class="table">
         <thead>
             <tr><th>{{ 'Wann'|trans }}</th><th>{{ 'Wo'|trans }}</th><th>{{ 'Kommentar'|trans }}</th><th>{{ 'Clowns'|trans }}</th><th>{{ 'bearbeiten'|trans }}</th></tr>

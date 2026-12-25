@@ -15,6 +15,10 @@ manual-change: 'Manuelle Änderung nach Spielplanerstellung'
 cancel: 'Termin abgesagt'
 create: 'Termin angelegt'
 move: 'Termin verschoben'
+REGULAR: 'Spieltermin (regulär)'
+SPECIAL: Zusatztermin
+TRAINING: 'Training / Team-Treffen'
+OTHER: 'Sonstiger Termin'
 regular: 'Spieltermin (regulär)'
 special: Zusatztermin
 training: 'Training / Team-Treffen'
@@ -874,3 +878,7 @@ ganztags: 'ganztags'
 confirmed: bestätigt
 moved: verschoben
 cancelled: abgesagt
+'--- Termintyp ---': '--- Termintyp ---'
+'--- Status ---': '--- Status ---'
+'--- Spielort ---': '--- Spielort ---'
+'--- Clown ---': '--- Clown ---'

@@ -26,6 +26,7 @@ class PlayDate implements TimeSlotPeriodInterface
     public const STATUS_CONFIRMED = 'confirmed';
     public const STATUS_CANCELLED = 'cancelled';
     public const STATUS_MOVED = 'moved';
+    public const STATUSES = [self::STATUS_CONFIRMED, self::STATUS_CANCELLED, self::STATUS_MOVED];
 
     #[ORM\Id]
     #[ORM\GeneratedValue]

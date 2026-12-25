@@ -76,6 +76,9 @@ class VenueRepository extends AbstractRepository
 
     public function all(): array
     {
-        return $this->doctrineRepository->findAll();
+        return $this->doctrineRepository->findBy(
+            [],
+            ['archived' => 'ASC', 'name' => 'ASC']
+        );
     }
 }
