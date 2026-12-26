@@ -37,10 +37,10 @@
             {% endif %}
             {% if showBlockedClowns %}
                 <tr title="{{ 'Bei der Spielplanerstellung wird ein gesperrter Clown niemals diesem Spielort zugeordnet'|trans }}">
-                    <th>{{ 'Gesperrte Clowns'|trans }}</th>
+                    <th>{{ 'Gesperrte Personen'|trans }}</th>
                     <td>
                         {{ venue.blockedClowns|map(clown => clown.name)|join(' | ')|default('---') }}
-                        {{ include('_shared/_edit_link.html.twig', {url: path('venue_edit_blocked_clowns', {id: venue.id}), title: "Gesperrte Clowns bearbeiten"|trans}) }}
+                        {{ include('_shared/_edit_link.html.twig', {url: path('venue_edit_blocked_clowns', {id: venue.id}), title: "Gesperrte Personen bearbeiten"|trans}) }}
                     </td>
                 </tr>
             {% endif %}

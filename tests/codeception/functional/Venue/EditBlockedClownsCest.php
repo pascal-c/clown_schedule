@@ -31,12 +31,12 @@ class EditBlockedClownsCest extends AbstractCest
         $I->loginAsAdmin();
         $I->click('Spielorte');
         $I->click('Superheim');
-        $I->see('---', Locator::contains('table tr', text: 'Gesperrte Clowns'));
+        $I->see('---', Locator::contains('table tr', text: 'Gesperrte Personen'));
 
         // add blocked clowns
-        $I->click('Gesperrte Clowns bearbeiten');
-        $I->checkMultipleOption('Gesperrte Clowns', ['Monique', 'Pascaline']);
+        $I->click('Gesperrte Personen bearbeiten');
+        $I->checkMultipleOption('Gesperrte Personen', ['Monique', 'Pascaline']);
         $I->click('speichern');
-        $I->see('Monique | Pascaline', Locator::contains('table tr', text: 'Gesperrte Clowns'));
+        $I->see('Monique | Pascaline', Locator::contains('table tr', text: 'Gesperrte Personen'));
     }
 }

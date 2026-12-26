@@ -161,7 +161,7 @@ class VenueController extends AbstractProtectedController
         return $this->render('venue/edit_clowns.html.twig', [
             'venue' => $venue,
             'form' => $editForm,
-            'title' => 'Gesperrte Clowns bearbeiten',
+            'title' => 'Gesperrte Personen bearbeiten',
             'active' => 'venue',
         ]);
     }

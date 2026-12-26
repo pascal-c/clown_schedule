@@ -17,7 +17,7 @@ class ClownFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $clown = $builder->getData();
-        $submitLabel = $clown->getId() ? 'Clown aktualisieren' : 'Clown anlegen';
+        $submitLabel = $clown->getId() ? 'Person aktualisieren' : 'Person anlegen';
         $builder
             ->add('name', TextType::class)
             ->add('email', EmailType::class)

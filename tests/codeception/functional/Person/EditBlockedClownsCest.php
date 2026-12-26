@@ -22,18 +22,18 @@ class EditBlockedClownsCest extends AbstractCest
     public function edit(AdminTester $I)
     {
         $I->loginAsAdmin();
-        $I->click('Clowns', 'nav');
-        $I->click('Gesperrte Clowns bearbeiten', Locator::contains('tr', 'Torte'));
-        $I->checkMultipleOption('Gesperrte Clowns', ['Döner', 'Pizza']);
+        $I->click('Personen', 'nav');
+        $I->click('Gesperrte Personen bearbeiten', Locator::contains('tr', 'Torte'));
+        $I->checkMultipleOption('Gesperrte Personen', ['Döner', 'Pizza']);
         $I->click('speichern');
-        $I->see('Gesperrte Clowns für Torte wurden erfolgreich gespeichert.');
+        $I->see('Gesperrte Personen für Torte wurden erfolgreich gespeichert.');
         $I->see('Döner, Pizza', Locator::contains('table tr', 'Torte'));
 
         // remove all blocked clowns again
-        $I->click('Gesperrte Clowns bearbeiten', Locator::contains('tr', 'Torte'));
-        $I->uncheckMultipleOption('Gesperrte Clowns', ['Döner', 'Pizza']);
+        $I->click('Gesperrte Personen bearbeiten', Locator::contains('tr', 'Torte'));
+        $I->uncheckMultipleOption('Gesperrte Personen', ['Döner', 'Pizza']);
         $I->click('speichern');
-        $I->see('Gesperrte Clowns für Torte wurden erfolgreich gespeichert.');
+        $I->see('Gesperrte Personen für Torte wurden erfolgreich gespeichert.');
         $I->dontSee('Döner, Pizza', Locator::contains('table tr', 'Torte'));
     }
 }

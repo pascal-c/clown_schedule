@@ -22,13 +22,13 @@ class InvitationCest extends AbstractCest
 
         $I->loginAsAdmin();
         $I->stopFollowingRedirects();
-        $I->click('Clowns', 'nav');
-        $I->click('Clown anlegen');
+        $I->click('Personen', 'nav');
+        $I->click('Person anlegen');
         $I->fillField('Name', 'Erica');
         $I->fillField('E-Mail', 'erica@example.org');
         $I->selectOption('clown_form[gender]', 'female');
         $I->checkOption('Einladungsmail senden?');
-        $I->click('Clown anlegen');
+        $I->click('Person anlegen');
         $I->seeEmailIsSent(1);
     }
 
@@ -66,7 +66,7 @@ class InvitationCest extends AbstractCest
     public function sendInvitationEmailAgainFailure(AdminTester $I)
     {
         $I->loginAsAdmin();
-        $I->click('Clowns', 'nav');
+        $I->click('Personen', 'nav');
         $I->click('Details bearbeiten', Locator::contains('tr', 'Erica'));
         $I->dontSee('Einladungsemail senden');
     }
@@ -77,7 +77,7 @@ class InvitationCest extends AbstractCest
         $I->startFollowingRedirects();
         $I->loginAsAdmin();
         $I->stopFollowingRedirects();
-        $I->click('Clowns', 'nav');
+        $I->click('Personen', 'nav');
         $I->click('Details bearbeiten', Locator::contains('tr', 'Erica'));
         $I->see('Einladungsemail senden');
         $I->click('Einladungsemail senden');
@@ -88,7 +88,7 @@ class InvitationCest extends AbstractCest
     public function showPrivacyPolicyAcceptedInDetails(AdminTester $I)
     {
         $I->loginAsAdmin();
-        $I->click('Clowns', 'nav');
+        $I->click('Personen', 'nav');
         $I->click('Details bearbeiten', Locator::contains('tr', 'Erica'));
         $I->see('Erica hat die Datenschutzerklärung am 15.01.2024 akzeptiert');
     }

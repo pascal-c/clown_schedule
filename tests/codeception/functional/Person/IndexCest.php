@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Tests\Functional\Clown;
+namespace App\Tests\Functional\Person;
 
 use App\Tests\Functional\AbstractCest;
 use App\Tests\FunctionalTester;
@@ -20,7 +20,7 @@ class IndexCest extends AbstractCest
     public function edit(AdminTester $I)
     {
         $I->loginAsAdmin();
-        $I->click('Clowns', 'nav');
+        $I->click('Personen', 'nav');
         $I->see('torte@torte.de', Locator::contains('table tr', 'Torte'));
         $I->dontSee('0123456789', Locator::contains('table tr', 'Torte'));
 

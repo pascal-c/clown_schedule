@@ -1,16 +1,17 @@
 {% extends "base.html.twig" %}
 
-{% block title %}{{ 'Clowns'|trans }}{% endblock %}
+{% block title %}{{ 'Personen'|trans }}{% endblock %}
 
 {% block content %}
-    <h4 class="pt-3">{{ 'Clowns'|trans }}</h4>
+    <twig:people_navigation active="people" />
+    <h4 class="pt-3">{{ 'Personen'|trans }}</h4>
 
     <table class="table">
         <thead>
             <tr>
-                <th>{{ 'Clown'|trans }}</th><th>{{ 'Email'|trans }}</th><th>{{ 'Telefon'|trans }}</th><th>{{ 'aktiv'|trans }}</th><th>{{ 'Büro?'|trans }}</th>
+                <th>{{ 'Personen'|trans }}</th><th>{{ 'Email'|trans }}</th><th>{{ 'Telefon'|trans }}</th><th>{{ 'aktiv'|trans }}</th><th>{{ 'Büro?'|trans }}</th>
                 {% if currentClown.isAdmin %}
-                    <th>{{ 'Gesperrte Clowns'|trans }}</th>
+                    <th>{{ 'Gesperrte Personen'|trans }}</th>
                 {% endif %}
             </tr>
         </thead>
@@ -35,7 +36,7 @@
                             {% else %}
                                 <i>{{ 'keine'|trans }}</i>
                             {% endfor %}
-                            {{ include('_shared/_edit_link.html.twig', {url: path('clown_edit_blocked_clowns', {id: clown.id}), title: "Gesperrte Clowns bearbeiten"|trans}) }}
+                            {{ include('_shared/_edit_link.html.twig', {url: path('clown_edit_blocked_clowns', {id: clown.id}), title: "Gesperrte Personen bearbeiten"|trans}) }}
                         </td>
                     {% endif %}
                 </tr>    
@@ -46,7 +47,7 @@
     {% if currentClown.isAdmin %}
         {{ include('_shared/_create_link.html.twig', {
             url: path('clown_new'), 
-            label: "Clown anlegen"|trans
+            label: "Person anlegen"|trans
         }) }}
     {% endif %}    
 {% endblock %}

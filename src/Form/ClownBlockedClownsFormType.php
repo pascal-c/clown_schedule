@@ -18,7 +18,7 @@ class ClownBlockedClownsFormType extends AbstractType
                 'class' => Clown::class,
                 'choice_label' => 'name',
                 'required' => false,
-                'label' => 'Gesperrte Clowns',
+                'label' => 'Gesperrte Personen',
                 'expanded' => true,
                 'multiple' => true,
             ])
