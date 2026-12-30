@@ -867,3 +867,21 @@ Person: Person
 'Person anlegen': 'Create person'
 'Person bearbeiten': 'Edit person'
 'Person löschen': 'Delete person'
+Description: Description
+Gruppen: Groups
+Termintyp: Event type
+Status: Status
+'Spielzeit (von - bis)': 'Time (from - until)'
+Cookies: Cookies
+Close: Close
+URL: URL
+Name: Name
+Mitglieder: Members
+'Gruppe anlegen': 'Create group'
+'Gruppe bearbeiten': 'Edit group'
+Clown: Clown
+'Toggle navigation': 'Toggle navigation'
+Maximum: Maximum
+'Rating (%name%):': 'Rating (%name%):'
+'Hey %name%,': 'Hey %name%,'
+'Check it out!': 'Check it out!'

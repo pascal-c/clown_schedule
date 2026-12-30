@@ -28,7 +28,7 @@ class PeopleNavigationComponent
             ],
             'groups' => [
                 'label' => $this->translator->trans('Gruppen'),
-                'url' => $this->urlHelper->generate('clown_index'),
+                'url' => $this->urlHelper->generate('group_index'),
             ],
         ];
     }

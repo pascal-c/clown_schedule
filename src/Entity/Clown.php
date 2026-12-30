@@ -104,6 +104,12 @@ class Clown
     #[ORM\OneToOne(mappedBy: 'clown', cascade: ['persist', 'remove'])]
     private ?UserSettings $settings = null;
 
+    /**
+     * @var Collection<int, Group>
+     */
+    #[ORM\ManyToMany(targetEntity: Group::class, mappedBy: 'users')]
+    private Collection $groups;
+
     public function __construct()
     {
         $this->venue_responsibilities = new ArrayCollection();
@@ -116,6 +122,7 @@ class Clown
         $this->blockedBy = new ArrayCollection();
         $this->calendars = new ArrayCollection();
         $this->invoices = new ArrayCollection();
+        $this->groups = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -565,6 +572,33 @@ class Clown
         }
 
         $this->settings = $settings;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Group>
+     */
+    public function getGroups(): Collection
+    {
+        return $this->groups;
+    }
+
+    public function addGroup(Group $group): static
+    {
+        if (!$this->groups->contains($group)) {
+            $this->groups->add($group);
+            $group->addUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeGroup(Group $group): static
+    {
+        if ($this->groups->removeElement($group)) {
+            $group->removeUser($this);
+        }
 
         return $this;
     }

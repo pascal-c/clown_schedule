@@ -890,3 +890,11 @@ Person: Person
 'Person anlegen': 'Person anlegen'
 'Person bearbeiten': 'Person bearbeiten'
 'Person löschen': 'Person löschen'
+Description: Beschreibung
+Gruppen: Gruppen
+Termintyp: Termintyp
+Status: Status
+'Spielzeit (von - bis)': 'Spielzeit (von - bis)'
+Mitglieder: Mitglieder
+'Gruppe anlegen': 'Gruppe anlegen'
+'Gruppe bearbeiten': 'Gruppe bearbeiten'
