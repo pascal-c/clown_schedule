@@ -32,7 +32,7 @@ class CreateVenueCest extends AbstractCest
         $I->see('Deutsches Rotes Kreuz Leipzig', Locator::contains('table tr', text: 'Offizieller Name'));
         $I->see('Teststr. 34, 04277 Leipzig', Locator::contains('table tr', text: 'Adresse'));
         $I->see('---', Locator::contains('table tr', text: 'Verantwortliche Clowns'));
-        $I->see('---', Locator::contains('table tr', text: 'Gesperrte Clowns'));
+        $I->see('---', Locator::contains('table tr', text: 'Gesperrte Personen'));
         $I->see('nachmittags', Locator::contains('table tr', text: 'Standard Tageszeit für Spieltermine'));
         $I->see('09:30', Locator::contains('table tr', text: 'Treffen'));
         $I->see('10:00 - 12:00', Locator::contains('table tr', text: 'Spielzeit'));

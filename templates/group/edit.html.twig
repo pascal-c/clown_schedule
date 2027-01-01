@@ -1,0 +1,17 @@
+{% extends "base.html.twig" %}
+
+{% block content %}
+    <h4 class="pt-3">{{ 'Gruppe bearbeiten'|trans }}</h4>
+
+    <p>
+        {% if group.id === 1 %}
+            <i class="bi bi-info-circle"></i>
+            {{'group_all_help'|trans }}
+        {% elseif group.id === 2 %}
+            <i class="bi bi-info-circle"></i>
+            {{ 'group_active_help'|trans }}
+        {% endif %}
+    </p>
+
+    {{ form(form) }}
+{% endblock %}

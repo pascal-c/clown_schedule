@@ -199,3 +199,4 @@ Error: Fehler
 'Du musst mindestens {{ limit }} Spieltermine auswählen, um sie zu bündeln.': 'Du musst mindestens {{ limit }} Spieltermine auswählen, um sie zu bündeln.'
 'Your name must be at least {{ limit }} characters long': 'Your name must be at least {{ limit }} characters long'
 'Your name cannot be longer than {{ limit }} characters': 'Your name cannot be longer than {{ limit }} characters'
+'The value {{ value }} is not valid.': 'Der Wert {{ value }} ist nicht gültig.'

@@ -19,7 +19,7 @@ class VenueBlockedClownsFormType extends AbstractType
                 'class' => Clown::class,
                 'choice_label' => 'name',
                 'required' => false,
-                'label' => 'Gesperrte Clowns',
+                'label' => 'Gesperrte Personen',
                 'help' => 'Bei der Spielplanerstellung wird ein gesperrter Clown niemals diesem Spielort zugeordnet',
                 'multiple' => true,
                 'expanded' => true,

@@ -1,0 +1,48 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ 'Gruppen'|trans }}{% endblock %}
+
+{% block content %}
+    <twig:people_navigation active="groups" />
+    <h4 class="pt-3">{{ 'Gruppen'|trans }}</h4>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>{{ 'Name'|trans }}</th>
+                    <th>{{ 'Personen'|trans }}</th>
+                    <th><span class="d-none d-sm-block">{{ 'Mitglieder'|trans }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for group in groups %}
+                    <tr title="{{ group.description }}">
+                        <td class="text-nowrap">
+                            {{ group.name }}
+                            {% if currentClown.isAdmin %}
+                                <a href="{{ path('clown_edit', {id: group.id}) }}"></a>
+                                {{ include('_shared/_edit_link.html.twig', {url: path('group_edit', {id: group.id}), title: "bearbeiten"|trans}) }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {{ group.users.count }} 
+                        </td>
+                        <td>
+                            <span class="d-none d-sm-block">
+                                {{ group.users|map(user => user.name)|join(', ') }}
+                            </span>
+                        </td>
+                    </tr>    
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    {% if currentClown.isAdmin %}
+        {{ include('_shared/_create_link.html.twig', {
+            url: path('group_new'), 
+            label: "Gruppe anlegen"|trans
+        }) }}
+    {% endif %}   
+{% endblock %}

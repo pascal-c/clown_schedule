@@ -36,7 +36,7 @@ class MainNavigationComponent
                 'clown_constraints' => ['label' => $this->translator->trans('Wünsche'), 'url' => $this->urlHelper->generate('clown_constraints_index'), 'show' => $useCalcuation],
                 'play_date' => ['label' => $this->translator->trans('Spielplan'), 'url' => $this->urlHelper->generate('schedule')],
                 'statistics' => ['label' => $this->translator->trans('Statistiken'), 'url' => $statisticsUrl, 'show' => $useCalcuation || $this->currentClown?->isAdmin()],
-                'clown' => ['label' => $this->translator->trans('Clowns'), 'url' => $this->urlHelper->generate('clown_index')],
+                'clown' => ['label' => $this->translator->trans('Personen'), 'url' => $this->urlHelper->generate('clown_index')],
                 'venue' => ['label' => $this->translator->trans('Spielorte'), 'url' => $this->urlHelper->generate('venue_index')],
             ],
             fn (array $item): bool => !array_key_exists('show', $item) || $item['show']

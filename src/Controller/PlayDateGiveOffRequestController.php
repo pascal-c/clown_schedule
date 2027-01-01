@@ -69,7 +69,7 @@ class PlayDateGiveOffRequestController extends AbstractProtectedController
                 $this->mailer->sendGiveOffRequestMail($playDateChangeRequest, $formData['comment']);
             }
 
-            $this->addFlash('success', $this->translateMessage('Deine Abgabe-Anfrage wurde erfolgreich gestellt. Alle angefragten Clowns bekommen ein Email. Bestimmt wird sich eine:r finden!'));
+            $this->addFlash('success', $this->translateMessage('Deine Abgabe-Anfrage wurde erfolgreich gestellt. Alle angefragten Personen bekommen ein Email. Bestimmt wird sich eine:r finden!'));
 
             return $this->redirectToRoute('play_date_show', ['id' => $playDate->getId()]);
         } elseif ($form->isSubmitted()) {

@@ -1,45 +1,46 @@
 <h4 class="pt-3">{{ 'Deine nächsten Termine,'|trans }} {{ currentClown.name }}</h4>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr><th>{{ 'Wann'|trans }}</th><th>{{ 'Wo'|trans }}</th><th>{{ 'Treffen'|trans }}</th><th>{{ 'Spielzeit'|trans }}</th><th>{{ 'mit'|trans }}</th></tr>
+        </thead>
+        <tbody>
+            {% for key, date in dates %}
+                {% if date.dateEntity is of_type('class', 'App\\Entity\\PlayDate') %}
+                    <tr title="{{ date.title ?? '' }}">
+                        <td class="lh-sm {{ date.class ?? '' }}">
+                            {{ date.dateEntity.date|date('d.m.Y') }} {{ date.dateEntity.daytime|trans }}
+                            {{ include('play_date/_status_icons.html.twig', {playDate: date.dateEntity}) }}
+                            {% if date.dateEntity.comment != '' %}
+                                <br /><span class="fst-itlic fw-light">{{ date.dateEntity.comment|nl2br }}</i>
+                            {% endif %}
+                        </td>
+                        <td class="{{ date.class ?? '' }}">
+                            {% if date.dateEntity.training and not date.dateEntity.playingClowns.contains(currentClown) %}
+                                {{ date.dateEntity.name }}
+                                <a class="text-muted" href="{{ path('play_date_show', {id: date.dateEntity.id}) }}">{{ 'anmelden'|trans }}</a>
+                            {% else %}
+                                <a class="{{ date.class ?? "text-dark" }}" href="{{ path('play_date_show', {id: date.dateEntity.id}) }}">{{ date.dateEntity.name }}</a>
+                            {% endif %}
 
-<table class="table">
-    <thead>
-        <tr><th>{{ 'Wann'|trans }}</th><th>{{ 'Wo'|trans }}</th><th>{{ 'Treffen'|trans }}</th><th>{{ 'Spielzeit'|trans }}</th><th>{{ 'mit'|trans }}</th></tr>
-    </thead>
-    <tbody>
-        {% for key, date in dates %}
-            {% if date.dateEntity is of_type('class', 'App\\Entity\\PlayDate') %}
-                <tr title="{{ date.title ?? '' }}">
-                    <td class="lh-sm {{ date.class ?? '' }}">
-                        {{ date.dateEntity.date|date('d.m.Y') }} {{ date.dateEntity.daytime|trans }}
-                        {{ include('play_date/_status_icons.html.twig', {playDate: date.dateEntity}) }}
-                        {% if date.dateEntity.comment != '' %}
-                            <br /><span class="fst-itlic fw-light">{{ date.dateEntity.comment|nl2br }}</i>
-                        {% endif %}
-                    </td>
-                    <td class="{{ date.class ?? '' }}">
-                        {% if date.dateEntity.training and not date.dateEntity.playingClowns.contains(currentClown) %}
-                            {{ date.dateEntity.name }}
-                            <a class="text-muted" href="{{ path('play_date_show', {id: date.dateEntity.id}) }}">{{ 'anmelden'|trans }}</a>
-                        {% else %}
-                            <a class="{{ date.class ?? "text-dark" }}" href="{{ path('play_date_show', {id: date.dateEntity.id}) }}">{{ date.dateEntity.name }}</a>
-                        {% endif %}
-
-                    </td>
-                    <td class="{{ date.class ?? '' }}">{{ date.dateEntity.meetingTime is not empty ? date.dateEntity.meetingTime|date('H:i') }}</td>
-                    <td class="{{ date.class ?? '' }}">{{ date.dateEntity.playTimeFrom is not empty ? date.dateEntity.playTimeFrom|date('H:i') ~ ' -' }} {{ date.dateEntity.playTimeTo is not empty ? date.dateEntity.playTimeTo|date('H:i') }}</td>
-                    <td class="{{ date.class ?? '' }}">
-                        {{ date.dateEntity.playingClowns.count > 3 ? 'vielen' : date.dateEntity.playingClowns|filter(clown => clown!=currentClown)|map(clown => clown.name)|join('| ') }}
-                    </td>
-                </tr>
+                        </td>
+                        <td class="{{ date.class ?? '' }}">{{ date.dateEntity.meetingTime is not empty ? date.dateEntity.meetingTime|date('H:i') }}</td>
+                        <td class="{{ date.class ?? '' }}">{{ date.dateEntity.playTimeFrom is not empty ? date.dateEntity.playTimeFrom|date('H:i') ~ ' -' }} {{ date.dateEntity.playTimeTo is not empty ? date.dateEntity.playTimeTo|date('H:i') }}</td>
+                        <td class="{{ date.class ?? '' }}">
+                            {{ date.dateEntity.playingClowns.count > 3 ? 'vielen' : date.dateEntity.playingClowns|filter(clown => clown!=currentClown)|map(clown => clown.name)|join('| ') }}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr title="{{ date.title ?? '' }}">
+                        <td class="{{ date.class ?? '' }}">
+                            {{ date.dateEntity.date|date('d.m.Y') }} {{ date.dateEntity.daytime|trans }}
+                        </td>
+                        <td colspan='4' class="{{ date.class ?? '' }}"><i>{{ 'Springer:in'|trans }}</i></td>
+                    </tr>
+                {% endif %}
             {% else %}
-                <tr title="{{ date.title ?? '' }}">
-                    <td class="{{ date.class ?? '' }}">
-                        {{ date.dateEntity.date|date('d.m.Y') }} {{ date.dateEntity.daytime|trans }}
-                    </td>
-                    <td colspan='4' class="{{ date.class ?? '' }}"><i>{{ 'Springer:in'|trans }}</i></td>
-                </tr>
-            {% endif %}
-        {% else %}
-            <tr><td colspan ="5">{{ 'keene Termine, nüscht!'|trans }}</td>
-        {% endfor %}    
-    </tbody>
-</table>
+                <tr><td colspan ="5">{{ 'keene Termine, nüscht!'|trans }}</td>
+            {% endfor %}    
+        </tbody>
+    </table>
+</div>

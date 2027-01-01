@@ -18,7 +18,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-class ClownController extends AbstractProtectedController
+class PersonController extends AbstractProtectedController
 {
     private EntityManagerInterface $entityManager;
 
@@ -30,7 +30,7 @@ class ClownController extends AbstractProtectedController
     #[Route('/clowns', name: 'clown_index', methods: ['GET'])]
     public function index(): Response
     {
-        return $this->render('clown/index.html.twig', [
+        return $this->render('person/index.html.twig', [
             'clowns' => $this->clownRepository->all(),
             'active' => 'clown',
         ]);
@@ -51,18 +51,18 @@ class ClownController extends AbstractProtectedController
             $this->entityManager->persist($clown);
             $this->entityManager->flush();
 
-            $this->addFlash('success', $this->translateMessage('Clown wurde erfolgreich angelegt.'));
+            $this->addFlash('success', $this->translateMessage('Person wurde erfolgreich angelegt.'));
             if ($form['send_invitation_email']->getData()) {
                 $this->mailer->sendInvitationMail($clown, $this->getCurrentClown());
-                $this->addFlash('success', $this->translateMessage('Ich habe auch eine Einladungsemail an den Clown geschickt.'));
+                $this->addFlash('success', $this->translateMessage('Ich habe auch eine Einladungsemail an die Person geschickt.'));
             }
 
             return $this->redirectToRoute('clown_index');
         } elseif ($form->isSubmitted()) {
-            $this->addFlash('warning', $this->translateMessage('Clown konnte nicht angelegt werden.'));
+            $this->addFlash('warning', $this->translateMessage('Person konnte nicht angelegt werden.'));
         }
 
-        return $this->render('clown/new.html.twig', [
+        return $this->render('person/new.html.twig', [
             'form' => $form,
             'active' => 'clown',
         ]);
@@ -114,7 +114,7 @@ class ClownController extends AbstractProtectedController
             $this->addFlash('warning', $this->translateMessage('Uuups, da ist etwas schiefgelaufen. Deine Daten konnten nicht gespeichert werden.'));
         }
 
-        return $this->render('clown/me.html.twig', [
+        return $this->render('person/me.html.twig', [
             'clown' => $this->getCurrentClown(),
             'form' => $form,
             'active' => 'clown',
@@ -132,7 +132,7 @@ class ClownController extends AbstractProtectedController
             ->add(
                 'delete',
                 SubmitType::class,
-                ['label' => 'Clown löschen', 'attr' => ['onclick' => 'return confirm("Clown endgültig löschen?")']]
+                ['label' => 'Person löschen', 'attr' => ['onclick' => 'return confirm("Person endgültig löschen?")']]
             )
             ->setMethod('DELETE')
             ->getForm();
@@ -149,14 +149,14 @@ class ClownController extends AbstractProtectedController
         if ($form->isSubmitted() && $form->isValid()) {
             $this->entityManager->flush();
 
-            $this->addFlash('success', $this->translateMessage('Clown wurde erfolgreich gespeichert.'));
+            $this->addFlash('success', $this->translateMessage('Person wurde erfolgreich gespeichert.'));
 
             return $this->redirectToRoute('clown_index');
         } elseif ($form->isSubmitted()) {
-            $this->addFlash('warning', $this->translateMessage('Clown konnte nicht gespeichert werden.'));
+            $this->addFlash('warning', $this->translateMessage('Person konnte nicht gespeichert werden.'));
         }
 
-        return $this->render('clown/edit.html.twig', [
+        return $this->render('person/edit.html.twig', [
             'clown' => $clown,
             'form' => $form,
             'delete_form' => $deleteForm,
@@ -176,14 +176,14 @@ class ClownController extends AbstractProtectedController
         if ($form->isSubmitted() && $form->isValid()) {
             $this->entityManager->flush();
 
-            $this->addFlash('success', $this->translateMessage('Gesperrte Clowns für %name% wurden erfolgreich gespeichert.', ['%name%' => $clown->getName()]));
+            $this->addFlash('success', $this->translateMessage('Gesperrte Personen für %name% wurden erfolgreich gespeichert.', ['%name%' => $clown->getName()]));
 
             return $this->redirectToRoute('clown_index');
         } elseif ($form->isSubmitted()) {
-            $this->addFlash('warning', $this->translateMessage('Gesperrte Clowns konnten nicht gespeichert werden.'));
+            $this->addFlash('warning', $this->translateMessage('Gesperrte Personen konnten nicht gespeichert werden.'));
         }
 
-        return $this->render('clown/edit_blocked_clowns.html.twig', [
+        return $this->render('person/edit_blocked_people.html.twig', [
             'clown' => $clown,
             'form' => $form,
             'active' => 'clown',
@@ -198,7 +198,7 @@ class ClownController extends AbstractProtectedController
         $clown = $this->clownRepository->find($id);
 
         $deleteForm = $this->createFormBuilder($clown)
-            ->add('delete', SubmitType::class, ['label' => 'Clown löschen'])
+            ->add('delete', SubmitType::class, ['label' => 'Person löschen'])
             ->setMethod('DELETE')
             ->getForm();
         $deleteForm->handleRequest($request);
@@ -207,12 +207,12 @@ class ClownController extends AbstractProtectedController
             $this->entityManager->remove($clown);
             $this->entityManager->flush();
 
-            $this->addFlash('success', $this->translateMessage('Clown wurde erfolgreich gelöscht.'));
+            $this->addFlash('success', $this->translateMessage('Person wurde erfolgreich gelöscht.'));
 
             return $this->redirectToRoute('clown_index');
         }
 
-        $this->addFlash('warning', $this->translateMessage('Clown konnte nicht gelöscht werden.'));
+        $this->addFlash('warning', $this->translateMessage('Person konnte nicht gelöscht werden.'));
 
         return $this->redirectToRoute('clown_edit', ['id' => $clown->getId()]);
     }
