@@ -20,8 +20,8 @@ final class Version20261230155435 extends AbstractMigration
         $this->addSql('ALTER TABLE group_clown ADD CONSTRAINT FK_B093B62F87F943E2 FOREIGN KEY (clown_id) REFERENCES clown (id) ON DELETE CASCADE');
 
         // add two "magic" groups
-        $this->addSql("INSERT into `group` VALUES (1, 'Alle', 'Diese Gruppe beinhaltet alle Personen und kann nicht gelöscht werden. Die Gruppe kann aber umbenannt werden.')");
-        $this->addSql("INSERT into `group` VALUES (2, 'Aktive', 'Diese Gruppe beinhaltet alle aktiven Personen, die Dienste übernehmen. Diese Gruppe kann nicht gelöscht werden.')");
+        $this->addSql("INSERT into `group` VALUES (1, 'Alle', '')");
+        $this->addSql("INSERT into `group` VALUES (2, 'Aktive', '')");
     }
 
     public function down(Schema $schema): void

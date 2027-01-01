@@ -27,10 +27,10 @@ class GroupFormType extends AbstractType
         $disabled = 1 === $group?->id || 2 === $group?->id;
         $builder
             ->add('name', TextType::class)
-            ->add('description', TextareaType::class, [
+            /*->add('description', TextareaType::class, [
                 'required' => false,
                 'disabled' => $disabled,
-            ])
+            ])*/
             ->add('users', EntityType::class, [
                 'class' => Clown::class,
                 'choices' => $this->clownRepository->all(),

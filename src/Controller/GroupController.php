@@ -37,8 +37,6 @@ class GroupController extends AbstractProtectedController
 
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $clown = $form->getData();
-
             $this->entityManager->persist($group);
             $this->entityManager->flush();
 
@@ -82,7 +80,7 @@ class GroupController extends AbstractProtectedController
         }
 
         return $this->render('group/edit.html.twig', [
-            'clown' => $group,
+            'group' => $group,
             'form' => $form,
             'delete_form' => $deleteForm,
             'active' => 'clown',

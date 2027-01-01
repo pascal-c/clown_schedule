@@ -898,3 +898,5 @@ Status: Status
 Mitglieder: Mitglieder
 'Gruppe anlegen': 'Gruppe anlegen'
 'Gruppe bearbeiten': 'Gruppe bearbeiten'
+group_all_help: 'Diese Gruppe beinhaltet alle Personen, die in diesem System registriert sind. Sie kann nicht gelöscht werden. Du kannst der Gruppe aber einen lustigen Namen geben.'
+group_active_help: 'Diese Gruppe beinhaltet alle aktiven Personen, die Dienste übernehmen. Sie kann nicht gelöscht werden. Du kannst der Gruppe aber einen lustigen Namen geben.'
