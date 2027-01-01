@@ -183,7 +183,7 @@ class PersonController extends AbstractProtectedController
             $this->addFlash('warning', $this->translateMessage('Gesperrte Personen konnten nicht gespeichert werden.'));
         }
 
-        return $this->render('person/edit_blocked_clowns.html.twig', [
+        return $this->render('person/edit_blocked_people.html.twig', [
             'clown' => $clown,
             'form' => $form,
             'active' => 'clown',
